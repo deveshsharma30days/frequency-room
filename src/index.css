@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  
+  body {
+    @apply bg-base font-body text-primary antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
+  }
+
+  ::selection { @apply bg-purple/30 text-white; }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { @apply bg-base; }
+  ::-webkit-scrollbar-thumb {
+    background: #a855f7;
+    border-radius: 2px;
+  }
+
+  /* WebGL canvas must stay transparent — prevents white box bug */
+  canvas {
+    display: block;
+    background: transparent !important;
+  }
+}
+
+@layer utilities {
+  /* ── Gradient text ── */
+  .text-gradient {
+    background: linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-brand {
+    background: linear-gradient(90deg, #c084fc, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glass card ── */
+  .glass {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.03) 0%, rgba(168, 85, 247, 0.01) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(168, 85, 247, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .glass-hover {
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease, background 0.4s ease;
+  }
+  .glass-hover:hover {
+    border-color: rgba(168, 85, 247, 0.25);
+    box-shadow: 0 8px 40px rgba(168, 85, 247, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(168, 85, 247, 0.02) 100%);
+    transform: translateY(-2px);
+  }
+
+  /* ── Gradient orb (ambient glow blob) ── */
+  .orb {
+    @apply absolute rounded-full pointer-events-none blur-[120px];
+  }
+  .orb-purple { background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%); }
+  
+  /* ── Dot grid background ── */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
